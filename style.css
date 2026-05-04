@@ -1,0 +1,367 @@
+:root {
+    --primary-color: #00ff7e; /* Neon Green */
+    --dark-bg: #000000;
+    --card-gradient: linear-gradient(180deg, #111827 0%, #000000 100%); /* New Gradient */
+    --card-border: #1f2937;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Global Utilities --- */
+a { text-decoration: none; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
+
+/* Buttons */
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-primary-custom:hover {
+    background-color: #00cc65;
+    color: #000;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 126, 0.4);
+}
+
+.btn-outline-custom {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+.btn-outline-custom:hover {
+    background-color: rgba(0, 255, 126, 0.1);
+    color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+/* --- Navbar --- */
+.text-primary-custom { color: var(--primary-color) !important; }
+.navbar { transition: background 0.3s; }
+.navbar-scrolled { background-color: rgba(0, 0, 0, 0.759); backdrop-filter: blur(20px); }
+.nav-link { color: #ccc !important; transition: color 0.3s; }
+.nav-link:hover { color: var(--primary-color) !important; }
+
+/* =========================================
+   1. HERO SECTION - DOTTED PATTERN
+   ========================================= */
+.hero-section {
+    padding-top: 120px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    background-color: #000; /* Ensure black base */
+}
+
+/* Dotted Pattern Overlay */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Small white dots spaced out */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.087) 1.5px, transparent 1.5px);
+    background-size: 40px 40px; 
+    
+    /* Fade edges */
+    mask-image: radial-gradient(circle at center, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 100%);
+    
+    pointer-events: none;
+    z-index: 0;
+}
+/* Ensure content is above dots */
+.hero-section .container, 
+.hero-section .marquee-wrapper { 
+    position: relative; 
+    z-index: 1; 
+}
+
+/* --- Marquee Animation --- */
+.marquee-wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    margin-top: 3rem;
+    /* Fade effect on left and right edges */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    z-index: 2; /* Ensures it sits above the background pattern */
+}
+
+.marquee-track {
+    display: inline-flex;
+    gap: 24px; /* Space between images */
+    animation: scroll 40s linear infinite; /* Adjust speed here */
+}
+
+/* Pause animation on hover */
+.marquee-wrapper:hover .marquee-track { 
+    animation-play-state: paused; 
+}
+
+/* Image Styles */
+.thumbnail-card {
+    width: 320px;
+    height: 180px; /* Fixed 16:9 Aspect Ratio */
+    object-fit: cover; /* Ensures image fills the box without stretching */
+    border: 2px solid #222;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    cursor: pointer;
+    filter: brightness(0.8); /* Slightly dim images to make text pop */
+}
+
+.thumbnail-card:hover { 
+    border-color: var(--primary-color); 
+    box-shadow: 0 0 20px rgba(0, 255, 126, 0.3);
+    transform: scale(1.01);
+    filter: brightness(1); /* Full brightness on hover */
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 12px)); } /* Moves exactly half way minus half the gap */
+}
+
+
+.feature-card {
+    /* The requested dark blue/black gradient */
+    background: var(--card-gradient); 
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.3s;
+}
+.feature-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-10px);
+}
+
+/* =========================================
+   3. CTA SECTION - GRID PATTERN
+   ========================================= */
+.cta-section {
+    position: relative;
+    padding: 100px 0;
+    background-color: #000;
+}
+
+/* Green Grid Pattern */
+.cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Green grid lines */
+    background-image: 
+        linear-gradient(to right, rgba(0, 255, 126, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 126, 0.07) 1px, transparent 1px);
+    background-size: 50px 50px;
+    
+    /* Radial Fade */
+    mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+    
+    pointer-events: none;
+    z-index: 0;
+}
+.cta-section .container { position: relative; z-index: 1; }
+
+
+/* --- Portfolio Items --- */
+.portfolio-item {
+    border: 2px solid #222;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+.portfolio-item img { transition: transform 0.5s ease; }
+.portfolio-item:hover { border-color: var(--primary-color); }
+.portfolio-item:hover img { transform: scale(1.03); }
+.portfolio-tag {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--primary-color);
+    color: #000;
+    font-weight: bold;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+/* --- 3D Footer Icons --- */
+.social-icon-wrapper { perspective: 1000px; display: inline-block; }
+.social-icon-card {
+    width: 64px; height: 64px;
+    background: #111;
+    border: 2px solid #222;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: #fff;
+    transition: transform 0.1s ease, border-color 0.3s, color 0.3s;
+    transform-style: preserve-3d;
+}
+.social-icon-card:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(0, 255, 126, 0.2);
+}
+
+/* --- Animations --- */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+
+/* Testimonials */
+.nav-pills .nav-link { background: #111; color: #aaa; border: 1px solid #222; margin-right: 10px; }
+.nav-pills .nav-link.active { background-color: var(--primary-color); color: #000; }
+
+/* Form */
+.form-control, .form-select { background-color: #000; border: 1px solid #333; color: white; }
+.form-control:focus, .form-select:focus {
+    background-color: #000; color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(0, 255, 126, 0.25);
+}
+/* --- New About Section Styles --- */
+/* --- Updated Circular Badge Styles --- */
+.highlight-box {
+    background: rgba(0, 255, 126, 0.1); /* Very faint green background */
+    border-bottom: 2px solid var(--primary-color);
+    color: #fff;
+    padding: 0 4px;
+    font-weight: 600;
+}
+
+.profile-img-container {
+    position: relative;
+    display: inline-block;
+    padding: 15px; 
+    
+}
+
+/* Profile Photo */
+.profile-photo {
+    width: 320px; 
+    height: 320px;
+    object-fit: cover;
+    border: 1px solid #00ff7e; /* Darker border for contrast */
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); 
+    position: relative;
+    z-index: 1;
+    
+    transition: all 0.3s ease;
+}
+.profile-photo:hover {
+    border: 3px solid #00ff7e; /* Darker border for contrast */
+    border-color: var(--primary-color); 
+    box-shadow: 0 0 20px #00ff8056;
+    transform: scale(1.02);
+    filter: brightness(1); /* Full brightness on hover */
+}
+
+/* The Circular Badge Container */
+.experience-badge-circle {
+    position: absolute;
+    bottom: 0px;
+    right: -20px;
+    width: 130px; 
+    height: 130px;
+    background-color: var(--primary-color); /* Neon Green Background */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 2;
+    overflow: hidden; /* Ensures text doesn't spill out */
+}
+
+/* The Center Number (05) */
+.center-content {
+    position: absolute;
+    z-index: 2;
+}
+
+.years-number {
+    font-size: 2.5rem; /* Large text */
+    font-weight: 800;
+    color: #000; /* Black text on Green BG */
+    line-height: 1;
+}
+
+/* The Rotating Text (SVG) */
+.text-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    animation: spinText 12s linear infinite; /* Slow Rotation */
+}
+
+.text-ring text {
+    font-size: 8px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    fill: #000; /* Black text */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animation Keyframes */
+@keyframes spinText {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .experience-badge-circle {
+        width: 100px;
+        height: 100px;
+        right: 0px;
+        bottom: 0px;
+    }
+    .years-number {
+        font-size: 1.8rem;
+    }
+    .text-ring text {
+        font-size: 13px; /* Slightly larger relative to SVG size */
+    }
+}
+
+/* --- Client Feedback Avatar --- */
+.client-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Makes it a perfect circle */
+    object-fit: cover; /* Ensures face isn't stretched */
+    border: 2px solid #333; /* Subtle border */
+    flex-shrink: 0; /* Prevents squishing on small screens */
+}
